@@ -9,13 +9,13 @@
 
 ## 👥 1. Thông Tin Nhóm & Phân Công Công Việc
 
-* **Bảng phân công & Quản lý tiến độ (Trello / Google Sheets):** [Link bảng theo dõi công việc nhóm](https://docs.google.com/spreadsheets/d/your-tracking-link-here)
+* **Bảng phân công & Quản lý tiến độ (Trello / Google Sheets):** [Link bảng theo dõi công việc nhóm](https://trello.com/b/JouleRZw/csc17104-final)
 
 | STT | Họ và Tên | MSSV | Vai trò / Nhánh Git | Câu hỏi phụ trách | Tỷ lệ đóng góp |
 |:---:|:---|:---:|:---:|:---|:---:|
-| 1 | *[Họ tên thành viên 1]* | *[MSSV 1]* | Leader / `member-1` | Q1 & Q2 | 100% |
-| 2 | *[Họ tên thành viên 2]* | *[MSSV 2]* | Member / `member-2` | Q3 & Q4 | 100% |
-| 3 | *[Họ tên thành viên 3 (nếu có)]* | *[MSSV 3]* | Member / `member-3` | Q5 & Q6 | 100% |
+| 1 | *LÊ NGUYỄN MINH NHẬT | *23120068* | Leader / minhnhat | Q1 & Q2 | 100% |
+| 2 | *NGUYỄN TRẦN QUỲNH NHƯ* | *23120069* | Member / ---- | Q3 & Q4 | 100% |
+| 3 | *ĐẶNG MAI QUỐC* | *23120078* | Member / ---- | Q5 & Q6 | 100% |
 
 ---
 
