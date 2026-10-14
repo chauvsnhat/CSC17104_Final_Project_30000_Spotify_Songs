@@ -13,7 +13,7 @@
 
 | STT | Họ và Tên | MSSV | Vai trò / Nhánh Git | Câu hỏi phụ trách | Tỷ lệ đóng góp |
 |:---:|:---|:---:|:---:|:---|:---:|
-| 1 | *LÊ NGUYỄN MINH NHẬT | *23120068* | Leader / minhnhat | Q1 & Q2 | 100% |
+| 1 | *LÊ NGUYỄN MINH NHẬT* | *23120068* | Leader / minhnhat | Q1 & Q2 | 100% |
 | 2 | *NGUYỄN TRẦN QUỲNH NHƯ* | *23120069* | Member / ---- | Q3 & Q4 | 100% |
 | 3 | *ĐẶNG MAI QUỐC* | *23120078* | Member / ---- | Q5 & Q6 | 100% |
 
