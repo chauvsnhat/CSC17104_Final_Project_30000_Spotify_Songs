@@ -1,0 +1,19 @@
+name: pds_spotify
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pandas>=2.0.0
+  - numpy>=1.24.0
+  - scipy>=1.10.0
+  - scikit-learn>=1.3.0
+  - matplotlib>=3.7.0
+  - seaborn>=0.12.0
+  - jupyter>=1.0.0
+  - ipykernel>=6.25.0
+  - requests>=2.31.0
+  - tqdm>=4.66.0
+  - pip
+  - pip:
+      - pypdf>=4.0.0
