@@ -34,3 +34,35 @@ def print_row_count_change(df_before: pd.DataFrame, df_after: pd.DataFrame, step
     diff = count_after - count_before
     pct = (diff / count_before) * 100 if count_before > 0 else 0
     print(f"[{step_name}] Row count change: {count_before:,} -> {count_after:,} ({diff:+,} rows, {pct:+.2f}%)")
+
+def calculate_cohen_d(x: pd.Series, y: pd.Series) -> float:
+    """
+    Calculate Cohen's d effect size for two independent samples.
+    Measures the standardized difference between two means.
+    """
+    import numpy as np
+    nx, ny = len(x), len(y)
+    var_x, var_y = x.var(ddof=1), y.var(ddof=1)
+    pooled_std = np.sqrt(((nx - 1) * var_x + (ny - 1) * var_y) / (nx + ny - 2))
+    return float((x.mean() - y.mean()) / pooled_std) if pooled_std > 0 else 0.0
+
+def bootstrap_mean_diff_ci(x: pd.Series, y: pd.Series, n_boot: int = 1000, ci: float = 95.0, random_state: int = 42):
+    """
+    Compute non-parametric bootstrap confidence interval for the difference of two means (mean(x) - mean(y)).
+    """
+    import numpy as np
+    rng = np.random.default_rng(random_state)
+    x_arr = np.asarray(x)
+    y_arr = np.asarray(y)
+    
+    boot_diffs = np.empty(n_boot)
+    for i in range(n_boot):
+        sample_x = rng.choice(x_arr, size=len(x_arr), replace=True)
+        sample_y = rng.choice(y_arr, size=len(y_arr), replace=True)
+        boot_diffs[i] = sample_x.mean() - sample_y.mean()
+    
+    alpha = (100.0 - ci) / 2.0
+    lower = float(np.percentile(boot_diffs, alpha))
+    upper = float(np.percentile(boot_diffs, 100.0 - alpha))
+    return lower, upper
+
