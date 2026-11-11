@@ -15,7 +15,7 @@
 |:---:|:---|:---:|:---:|:---|:---:|
 | 1 | *LÊ NGUYỄN MINH NHẬT* | *23120068* | Leader / minhnhat | Q1 & Q2 | 100% |
 | 2 | *NGUYỄN TRẦN QUỲNH NHƯ* | *23120069* | Member / ---- | Q3 & Q4 | 100% |
-| 3 | *ĐẶNG MAI QUỐC* | *23120078* | Member / ---- | Q5 & Q6 | 100% |
+| 3 | *ĐẶNG MAI QUỐC* | *23120078* | Member / dangquoc | Q5 & Q6 | 100% |
 
 ---
 
@@ -39,15 +39,18 @@
 2. **Câu hỏi 2 (Q2 - Kiểm định thống kê):** *Các bài hát có độ phổ biến cao (Top Hits, Popularity $\ge 75$) có cấu trúc âm học (tempo, loudness, valence) khác biệt có ý nghĩa thống kê so với các bài hát ít phổ biến không? Kết luận có nhạy cảm với việc thay đổi ngưỡng lọc không?* (Thỏa tiêu chí **D3, D5, D6**)
 3. **Câu hỏi 3 (Q3 - Phân tích đa biến & Tương quan thể loại):** *Mức độ đa dạng âm học và tính thuần khiết âm học giữa 6 thể loại nhạc lớn khác nhau ra sao, và những thể loại con nào có sự giao thoa phong cách mạnh nhất?* (Thỏa tiêu chí **D2, D3, D4**)
 4. **Câu hỏi 4 (Q4 - Machine Learning):** *Dựa hoàn toàn vào các đặc trưng âm học sẵn có khi sản xuất bài hát (loại trừ metadata tránh rò rỉ dữ liệu), liệu mô hình học máy có thể dự đoán chính xác Thể loại chính (`playlist_genre`) của bài hát không? Mô hình nào hoạt động tốt nhất và đặc trưng nào đóng vai trò quyết định?* (Thỏa tiêu chí **ML Pipeline, Baseline, Tuning, Error Analysis, Model Interpretation**)
+5. **Câu hỏi 5 (Q5 - Giao thoa đa thể loại & Độ tập trung âm học — Đặng Mai Quốc):** *Các bài hát xuất hiện trên nhiều thể loại (`genre_count >= 2`) có độ phổ biến cao hơn và cấu trúc âm học gần "tâm phổ thông" (Global & Pop Centroid) hơn so với bài hát thuần một thể loại không? Phí thưởng phổ biến này còn giữ nguyên khi đối chứng với các bài xuất hiện trên nhiều playlist cùng một thể loại và khi kiểm soát đồng thời thể loại × thập kỷ không?* (Thỏa tiêu chí **D2, D3, D4, D5, D6**)
+6. **Câu hỏi 6 (Q6 - Dịch chuyển giọng điệu Trưởng/Thứ & Định kiến cảm xúc hòa âm — Đặng Mai Quốc):** *Tỷ lệ bài hát giọng Thứ (`mode = 0`) đã biến đổi ra sao qua 7 thập kỷ (1960s – 2020s) và phân bố theo 12 cao độ (`key`) như thế nào? Định kiến nhạc lý cổ điển rằng "giọng Trưởng (`mode = 1`) có `valence` cao hơn giọng Thứ (`mode = 0`)" còn đúng khi kiểm soát từng thể loại và lọc theo độ phổ biến hay không?* (Thỏa tiêu chí **D2, D3, D4, D5, D6**)
 
 ---
 
 ## 💡 4. Tóm Tắt Phát Hiện Chính (Key Findings)
 
-*(Sẽ được cập nhật chi tiết sau khi hoàn thành phân tích ở Mục 4)*
-* **Xu hướng bài hát ngắn dần:** Thời lượng trung bình của bài hát giảm rõ rệt trong kỷ nguyên streaming để tối ưu hóa lượt nghe lặp lại.
-* **Âm thanh điện tử và năng lượng cao:** Các bài hát thập niên 2010s - 2020s có năng lượng và âm lượng cao hơn hẳn so với thập niên 1960s - 1970s.
-* **Đặc trưng phân loại thể loại:** Năng lượng (`energy`), tính acoustic (`acousticness`) và độ nói (`speechiness`) là các yếu tố quan trọng nhất để phân biệt giữa EDM, Rock, R&B và Rap.
+* **Q1 — Kỷ nguyên bài hát ngắn & *Sad Dance Music*:** Thời lượng trung bình giảm đồng loạt ở cả 6 thể loại từ đỉnh $4.47$ phút (1980s) xuống $3.24$ phút (2020s) ($-27.5\%$; EDM giảm mạnh nhất $-43.1\%$), trong khi âm lượng tăng từ $-9.92$ dB (1960s) lên đỉnh $-6.39$ dB (2010s). Chỉ số phân kỳ `danceability - valence` đảo chiều từ $-0.102$ (1960s) lên $+0.196$ (2020s) — nhạc ngày càng dễ nhảy nhưng trầm buồn hơn.
+* **Q2 — Nghịch lý Năng lượng của Top Hits:** So với Non-Hits, Top Hits (`popularity >= 75`) có `energy` thấp hơn ($-0.042$, $d = -0.231$, $p = 8.89 \times 10^{-22}$), nhưng `danceability` cao hơn ($+0.024$, $p = 1.60 \times 10^{-10}$) và `loudness` lớn hơn ($+0.681$ dB, $p = 1.75 \times 10^{-16}$); kết luận bền vững qua mọi ngưỡng Hit $60 - 80$.
+* **Q5 — Phí thưởng Cross-Genre & Hội tụ quanh "tâm Pop":** Điểm phổ biến tăng đơn điệu theo số thể loại ($1 \rightarrow 5$ thể loại: $37.92 \rightarrow 93.14$). Ngay khi đối chứng cùng xuất hiện trên $\ge 2$ playlist, nhóm `Cross-Genre` ($61.68$) vẫn vượt trội `Multi-Playlist (1 genre)` ($56.17$) thêm $+5.51$ điểm ($d = +0.251$, $p = 1.46 \times 10^{-17}$), nằm gần tâm nhạc Pop hơn (`dist_pop_z`: $2.628$ vs $2.820$) và ít nhạc không lời hơn (`instrumentalness`: $0.037$ vs $0.047$); kết luận giữ nguyên trong cả 6 thể loại của thập kỷ `2010s` ($+22.09$ đến $+28.60$ điểm).
+* **Q6 — Sự trỗi dậy của giọng Thứ & Phá vỡ định kiến cảm xúc hòa âm:** Tỷ lệ bài hát giọng Thứ (`mode = 0`) tăng hơn gấp đôi từ $21.97\%$ (1960s) lên $46.49\%$ (2020s) ($\chi^2 = 221.70$, $p = 4.52 \times 10^{-45}$). Định kiến "Trưởng vui hơn Thứ" không còn đúng khi xét toàn cục ($d = -0.006$, $p = 0.572$) và **phân cực theo thể loại**: chỉ đúng ở Rock (`Major > Minor`, $d = +0.155$, $p = 2.82 \times 10^{-6}$), biến mất ở EDM/Pop và đảo chiều ở R&B (`Minor > Major`, $d = -0.131$, $p = 7.18 \times 10^{-6}$).
+* *(Phần Q3 & Q4 Machine Learning đang chờ hoàn thiện trong [`notebooks/03_ml_question.ipynb`](notebooks/03_ml_question.ipynb)).*
 
 ---
 
@@ -69,12 +72,15 @@ doan/
 │   └── DATASET_ORIGIN.md               # Tài liệu chi tiết từ tác giả TidyTuesday
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb # Mục 1 (Thu thập) & Mục 2 (Khám phá dữ liệu)
-│   ├── 02_analysis.ipynb               # Mục 3 & Mục 4 (Các câu hỏi phân tích thống kê)
+│   ├── 02_analysis.ipynb               # Mục 3 & Mục 4 (Q1 & Q2 - Phân tích thống kê)
+│   ├── 02_analysis_q5_q6.ipynb         # Mục 3 & Mục 4 (Q5 & Q6 - Giao thoa thể loại & Giọng điệu)
 │   └── 03_ml_question.ipynb            # Mục 3 & Mục 4 (Câu hỏi Machine Learning)
-└── src/
-    ├── __init__.py
-    ├── data_loader.py                  # Module tự động tải và nạp dữ liệu an toàn
-    └── utils.py                        # Các hàm tiện ích dùng chung (vẽ biểu đồ, kiểm tra dòng)
+├── src/
+│   ├── __init__.py
+│   ├── data_loader.py                  # Module tự động tải và nạp dữ liệu an toàn
+│   └── utils.py                        # Các hàm tiện ích dùng chung (vẽ biểu đồ, kiểm tra dòng)
+└── tests/
+    └── test_src.py                     # Kiểm thử đơn vị cho module src/data_loader.py và src/utils.py
 ```
 
 ---
@@ -92,6 +98,12 @@ conda activate pds_spotify
 Dữ liệu gốc có thể được đặt tại `data/raw/spotify_songs.csv`. Nếu file chưa có sẵn, hàm `src.data_loader.load_spotify_data()` sẽ tự động tải trực tiếp từ GitHub repository chính thức của TidyTuesday.
 
 ### Bước 3: Chạy các Notebook theo thứ tự
-1. `notebooks/01_collection_exploration.ipynb`: Đọc hiểu cấu trúc, xử lý giá trị khuyết, chuẩn hóa kiểu dữ liệu và trực quan hóa phân phối biến.
-2. `notebooks/02_analysis.ipynb`: Giải quyết các câu hỏi phân tích, xu hướng thời gian và kiểm định giả thuyết.
-3. `notebooks/03_ml_question.ipynb`: Xây dựng pipeline máy học phân loại thể loại bài hát và phân tích độ quan trọng của đặc trưng.
+1. `notebooks/01_collection_exploration.ipynb`: Đọc hiểu cấu trúc, xử lý giá trị khuyết, chuẩn hóa kiểu dữ liệu, kiểm tra IQR outliers và xuất dữ liệu sạch `data/processed/spotify_songs_cleaned.csv`.
+2. `notebooks/02_analysis.ipynb`: Giải quyết các câu hỏi phân tích Q1–Q2 (xu hướng thời gian và kiểm định Top Hits).
+3. `notebooks/02_analysis_q5_q6.ipynb`: Giải quyết câu hỏi phân tích chuyên sâu Q5–Q6 (giao thoa đa thể loại & sự dịch chuyển giọng điệu Trưởng/Thứ).
+4. `notebooks/03_ml_question.ipynb`: Xây dựng pipeline máy học phân loại thể loại bài hát và phân tích độ quan trọng của đặc trưng.
+
+### Bước 4: Chạy kiểm thử đơn vị (Unit Tests)
+```bash
+python -m unittest discover -s tests -v
+```
