@@ -50,7 +50,8 @@
 * **Q2 — Nghịch lý Năng lượng của Top Hits:** So với Non-Hits, Top Hits (`popularity >= 75`) có `energy` thấp hơn ($-0.042$, $d = -0.231$, $p = 8.89 \times 10^{-22}$), nhưng `danceability` cao hơn ($+0.024$, $p = 1.60 \times 10^{-10}$) và `loudness` lớn hơn ($+0.681$ dB, $p = 1.75 \times 10^{-16}$); kết luận bền vững qua mọi ngưỡng Hit $60 - 80$.
 * **Q5 — Phí thưởng Cross-Genre & Hội tụ quanh "tâm Pop":** Điểm phổ biến tăng đơn điệu theo số thể loại ($1 \rightarrow 5$ thể loại: $37.92 \rightarrow 93.14$). Ngay khi đối chứng cùng xuất hiện trên $\ge 2$ playlist, nhóm `Cross-Genre` ($61.68$) vẫn vượt trội `Multi-Playlist (1 genre)` ($56.17$) thêm $+5.51$ điểm ($d = +0.251$, $p = 1.46 \times 10^{-17}$), nằm gần tâm nhạc Pop hơn (`dist_pop_z`: $2.628$ vs $2.820$) và ít nhạc không lời hơn (`instrumentalness`: $0.037$ vs $0.047$); kết luận giữ nguyên trong cả 6 thể loại của thập kỷ `2010s` ($+22.09$ đến $+28.60$ điểm).
 * **Q6 — Sự trỗi dậy của giọng Thứ & Phá vỡ định kiến cảm xúc hòa âm:** Tỷ lệ bài hát giọng Thứ (`mode = 0`) tăng hơn gấp đôi từ $21.97\%$ (1960s) lên $46.49\%$ (2020s) ($\chi^2 = 221.70$, $p = 4.52 \times 10^{-45}$). Định kiến "Trưởng vui hơn Thứ" không còn đúng khi xét toàn cục ($d = -0.006$, $p = 0.572$) và **phân cực theo thể loại**: chỉ đúng ở Rock (`Major > Minor`, $d = +0.155$, $p = 2.82 \times 10^{-6}$), biến mất ở EDM/Pop và đảo chiều ở R&B (`Minor > Major`, $d = -0.131$, $p = 7.18 \times 10^{-6}$).
-* *(Phần Q3 & Q4 Machine Learning đang chờ hoàn thiện trong [`notebooks/03_ml_question.ipynb`](notebooks/03_ml_question.ipynb)).*
+* **Q4 — Thể loại chỉ một phần là thực thể âm học:** Chỉ với 12 đặc trưng âm học và chia train/test theo nghệ sĩ (không nghệ sĩ nào xuất hiện ở cả hai tập), `HistGradientBoosting` đạt Macro-F1 $0.521$ (baseline đa số $0.046$; Top-2 Accuracy $74.5\%$). Mô hình tuyến tính kém hơn khoảng $8$ điểm, còn tinh chỉnh chỉ thêm $+0.004$: trần hiệu năng nằm ở đặc trưng, không ở mô hình. `danceability`, `tempo`, `speechiness`, `energy` chiếm $63\%$ tầm quan trọng, trong khi `key`/`mode` gần như bằng $0$. Rock ($F1 = 0.658$) và EDM ($0.624$) dễ nhận diện, Pop khó nhất ($0.363$). Bất ngờ là bài hit (popularity $\ge 76$) khó phân loại nhất (accuracy $0.34$). Kết luận bền vững qua 5 seed ($0.528 \pm 0.019$).
+* **Q3 — Pop là thể loại "không có vùng riêng" & cầu nối EDM-Pop:** Trong không gian 10 đặc trưng âm học chuẩn hóa, Rap trải rộng nhất (khoảng cách TB tới tâm $3.08$) và Pop hẹp nhất ($2.56$), nhưng khác biệt nhỏ ($arepsilon^2 = 0.041$) và hơn $93\%$ độ đa dạng nằm *trong* từng thể loại con. Mọi thể loại thuần khiết hơn ngẫu nhiên ($37.4\%$ so với $16.8\%$ hàng xóm cùng thể loại, permutation $p \le 0.005$); Rock (lift $	imes 3.1$) và EDM ($	imes 2.7$) thuần khiết nhất, **Pop kém thuần khiết nhất ở 8/8 kịch bản bền vững** (chỉ $26.5\%$ hàng xóm là Pop). Giao thoa mạnh nhất là `pop edm` ↔ `dance pop` (lift $1.70$, khoảng cách tâm $0.29$, $123$ bài dùng chung); `new jack swing` ↔ `southern hip hop` chỉ là giao thoa của thập niên 1990s (biến mất khi cố định 2010s).
 
 ---
 
@@ -73,6 +74,7 @@ doan/
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb # Mục 1 (Thu thập) & Mục 2 (Khám phá dữ liệu)
 │   ├── 02_analysis.ipynb               # Mục 3 & Mục 4 (Q1 & Q2 - Phân tích thống kê)
+│   ├── 02_analysis_q3.ipynb            # Mục 3 & Mục 4 (Q3 - Đa dạng, thuần khiết & giao thoa thể loại)
 │   ├── 02_analysis_q5_q6.ipynb         # Mục 3 & Mục 4 (Q5 & Q6 - Giao thoa thể loại & Giọng điệu)
 │   └── 03_ml_question.ipynb            # Mục 3 & Mục 4 (Câu hỏi Machine Learning)
 ├── src/
@@ -100,8 +102,9 @@ Dữ liệu gốc có thể được đặt tại `data/raw/spotify_songs.csv`. 
 ### Bước 3: Chạy các Notebook theo thứ tự
 1. `notebooks/01_collection_exploration.ipynb`: Đọc hiểu cấu trúc, xử lý giá trị khuyết, chuẩn hóa kiểu dữ liệu, kiểm tra IQR outliers và xuất dữ liệu sạch `data/processed/spotify_songs_cleaned.csv`.
 2. `notebooks/02_analysis.ipynb`: Giải quyết các câu hỏi phân tích Q1–Q2 (xu hướng thời gian và kiểm định Top Hits).
-3. `notebooks/02_analysis_q5_q6.ipynb`: Giải quyết câu hỏi phân tích chuyên sâu Q5–Q6 (giao thoa đa thể loại & sự dịch chuyển giọng điệu Trưởng/Thứ).
-4. `notebooks/03_ml_question.ipynb`: Xây dựng pipeline máy học phân loại thể loại bài hát và phân tích độ quan trọng của đặc trưng.
+3. `notebooks/02_analysis_q3.ipynb`: Giải quyết câu hỏi Q3 (đa dạng, thuần khiết âm học của 6 thể loại & giao thoa giữa 24 thể loại con).
+4. `notebooks/02_analysis_q5_q6.ipynb`: Giải quyết câu hỏi phân tích chuyên sâu Q5–Q6 (giao thoa đa thể loại & sự dịch chuyển giọng điệu Trưởng/Thứ).
+5. `notebooks/03_ml_question.ipynb`: Xây dựng pipeline máy học phân loại thể loại bài hát và phân tích độ quan trọng của đặc trưng.
 
 ### Bước 4: Chạy kiểm thử đơn vị (Unit Tests)
 ```bash
