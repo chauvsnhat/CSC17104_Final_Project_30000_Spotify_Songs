@@ -15,6 +15,10 @@ from src.utils import (
     calculate_cohen_d,
     classify_russell_mood,
     compute_centroid_metrics,
+    group_centroid_distances,
+    knn_label_purity,
+    knn_neighbor_indices,
+    neighbor_mixing_lift,
     count_iqr_outliers,
     parse_release_year,
     print_row_count_change,
@@ -129,6 +133,33 @@ class TestUtils(unittest.TestCase):
         self.assertListEqual(table["grp"].tolist(), ["a", "b"])
         self.assertListEqual(table["n"].tolist(), [2, 3])
         self.assertTrue(np.allclose(table["accuracy"], [0.5, 1.0]))
+
+
+    def test_group_centroid_distances(self):
+        X = np.array([[0.0, 0.0], [2.0, 0.0], [10.0, 10.0]])
+        cents, D = group_centroid_distances(X, ["a", "a", "b"], ["a", "b"])
+        np.testing.assert_allclose(cents, [[1.0, 0.0], [10.0, 10.0]])
+        np.testing.assert_allclose(D[:, 0], [1.0, 1.0, np.sqrt(81 + 100)])
+        self.assertAlmostEqual(D[2, 1], 0.0)
+        with self.assertRaises(ValueError):
+            group_centroid_distances(X, ["a", "a", "c"], ["a", "b"])
+
+    def test_knn_excludes_same_id_and_purity(self):
+        # Rows 0 and 1 are the same track (identical features) under 2 labels.
+        X = np.array([[0.0], [0.0], [0.1], [5.0], [5.1]])
+        ids = ["t1", "t1", "t2", "t3", "t4"]
+        labels = np.array(["pop", "rap", "pop", "rock", "rock"])
+        nb = knn_neighbor_indices(X, ids, k=1)
+        self.assertEqual(nb[0, 0], 2)  # twin row 1 skipped, nearest other track is row 2
+        self.assertEqual(nb[1, 0], 2)
+        self.assertEqual(nb[3, 0], 4)
+        np.testing.assert_allclose(knn_label_purity(labels, nb), [1, 0, 0, 1, 1])
+
+    def test_neighbor_mixing_lift_symmetric(self):
+        labels = np.array(["a", "a", "b", "b"])
+        nb = np.array([[1], [0], [3], [2]])  # every row's neighbour shares its label
+        lift = neighbor_mixing_lift(labels, nb, ["a", "b"])
+        np.testing.assert_allclose(lift.to_numpy(), [[2.0, 0.0], [0.0, 2.0]])
 
 
 if __name__ == "__main__":
