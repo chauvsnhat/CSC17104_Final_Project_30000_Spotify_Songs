@@ -19,6 +19,8 @@ from src.utils import (
     parse_release_year,
     print_row_count_change,
     standardize_matrix,
+    subgroup_accuracy_table,
+    track_level_hit_rate,
 )
 
 
@@ -106,6 +108,27 @@ class TestUtils(unittest.TestCase):
         df_b = pd.DataFrame({"x": [1, 2, 3, 4]})
         df_a = pd.DataFrame({"x": [1, 2]})
         print_row_count_change(df_b, df_a, "UnitCheck")
+
+    def test_track_level_hit_rate_counts_any_matching_genre(self):
+        # Track A appears with 2 genres (pop, rap) and is predicted "rap" on both
+        # rows -> 1 of 2 rows correct, but the track counts as a hit.
+        track_ids = pd.Series(["A", "A", "B", "C"])
+        y_true = pd.Series(["pop", "rap", "rock", "edm"])
+        y_pred = pd.Series(["rap", "rap", "rock", "pop"])
+        self.assertAlmostEqual(track_level_hit_rate(track_ids, y_true, y_pred), 2.0 / 3.0)
+        with self.assertRaises(ValueError):
+            track_level_hit_rate(pd.Series([], dtype=str), pd.Series([], dtype=str), pd.Series([], dtype=str))
+
+    def test_subgroup_accuracy_table_sorted_and_filtered(self):
+        df = pd.DataFrame({
+            "grp": ["a", "a", "b", "b", "b", "c"],
+            "y_true": [1, 1, 1, 0, 1, 1],
+            "y_pred": [1, 0, 1, 0, 1, 0],
+        })
+        table = subgroup_accuracy_table(df, "grp", min_n=2)
+        self.assertListEqual(table["grp"].tolist(), ["a", "b"])
+        self.assertListEqual(table["n"].tolist(), [2, 3])
+        self.assertTrue(np.allclose(table["accuracy"], [0.5, 1.0]))
 
 
 if __name__ == "__main__":

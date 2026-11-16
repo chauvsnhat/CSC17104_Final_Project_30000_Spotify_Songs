@@ -177,3 +177,45 @@ def bootstrap_mean_diff_ci(
     lower = float(np.percentile(boot_diffs, alpha))
     upper = float(np.percentile(boot_diffs, 100.0 - alpha))
     return lower, upper
+
+
+def track_level_hit_rate(
+    track_ids: pd.Series,
+    y_true: pd.Series,
+    y_pred: pd.Series,
+) -> float:
+    """
+    Fraction of unique tracks for which the prediction matches AT LEAST ONE of
+    the track's true labels. Used for multi-genre tracks: identical audio
+    features appear with several genre labels, so a single prediction can at
+    most be correct for one row; this metric counts the track as a hit if the
+    predicted genre is any of its genres.
+    """
+    hits = pd.DataFrame({
+        "track_id": np.asarray(track_ids),
+        "hit": np.asarray(y_true) == np.asarray(y_pred),
+    })
+    if hits.empty:
+        raise ValueError("Cannot compute hit rate on empty inputs.")
+    return float(hits.groupby("track_id")["hit"].any().mean())
+
+
+def subgroup_accuracy_table(
+    df: pd.DataFrame,
+    group_col: str,
+    y_true_col: str = "y_true",
+    y_pred_col: str = "y_pred",
+    min_n: int = 1,
+) -> pd.DataFrame:
+    """
+    Per-subgroup sample size and accuracy (vectorized groupby), sorted from the
+    worst to the best subgroup. Subgroups smaller than min_n are dropped.
+    """
+    correct = (df[y_true_col].to_numpy() == df[y_pred_col].to_numpy())
+    table = (
+        pd.DataFrame({group_col: df[group_col].to_numpy(), "correct": correct})
+        .groupby(group_col, observed=True)["correct"]
+        .agg(n="size", accuracy="mean")
+    )
+    table = table[table["n"] >= min_n]
+    return table.sort_values("accuracy").reset_index()
