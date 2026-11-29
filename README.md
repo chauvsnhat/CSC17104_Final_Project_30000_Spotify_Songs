@@ -9,6 +9,7 @@
 
 ## 👥 1. Thông Tin Nhóm & Phân Công Công Việc
 
+* **Kho lưu trữ mã nguồn (GitHub Repository):** [https://github.com/chauvsnhat/CSC17104_Final_Project_30000_Spotify_Songs](https://github.com/chauvsnhat/CSC17104_Final_Project_30000_Spotify_Songs)
 * **Bảng phân công & Quản lý tiến độ (Trello / Google Sheets):** [Link bảng theo dõi công việc nhóm](https://trello.com/b/JouleRZw/csc17104-final)
 
 | STT | Họ và Tên | MSSV | Vai trò / Nhánh Git | Câu hỏi phụ trách | Tỷ lệ đóng góp |
@@ -29,7 +30,7 @@
 * **Quy mô:** $32.833$ dòng và $23$ cột.
 * **Các công trình/notebook công khai liên quan:**
   * [Kaylin Pavlik's Blog: Classifying songs genres with audio features](https://www.kaylinpavlik.com/classifying-songs-genres/)
-  * Điểm khác biệt của đồ án: Đồ án này không chỉ phân loại thể loại mà còn phân tích sự biến đổi âm học theo dòng thời gian (thập kỷ), kiểm định thống kê sự khác biệt giữa các bài hát thịnh hành (Hits) và kiểm soát các biến gây nhiễu.
+  * Điểm khác biệt của đồ án: Đồ án không chỉ phân loại thể loại như bài viết gốc mà còn phân tích xu hướng thời lượng qua 7 thập kỷ (Q1), so sánh "gu" âm thanh nội bộ từng thể loại (Q2), đo độ thuần khiết/giao thoa bằng không gian k-NN (Q3), huấn luyện mô hình ML chia theo nghệ sĩ để tránh rò rỉ dữ liệu (Q4), kiểm chứng sức hút giao thoa đa thể loại (Q5) và sự dịch chuyển giọng điệu Trưởng/Thứ (Q6).
 
 ---
 
@@ -58,25 +59,26 @@
 ## 📁 5. Cấu Trúc Thư Mục Dự Án (Repository Structure)
 
 ```text
-doan/
+CSC17104_Final_Project_30000_Spotify_Songs/
 ├── .gitignore                          # Cấu hình bỏ qua file nhị phân, cache, dữ liệu lớn
 ├── environment.yml                     # Cấu hình môi trường Conda có khả năng tái lập
 ├── LLM_USAGE.md                        # Nhật ký sử dụng công cụ AI (theo chuẩn liêm chính)
 ├── README.md                           # Giới thiệu đồ án, thành viên, hướng dẫn chạy
+├── slides.pdf                          # Slide báo cáo cuối kỳ (bổ sung khi hoàn tất thuyết trình)
 ├── data/
 │   ├── raw/
 │   │   ├── .gitkeep
-│   │   └── spotify_songs.csv           # File dữ liệu gốc (~7.97MB)
+│   │   └── spotify_songs.csv           # File dữ liệu gốc (~7.97MB, không commit lên Git)
 │   └── processed/
-│       └── .gitkeep                    # File dữ liệu sau khi làm sạch
+│       └── .gitkeep                    # File dữ liệu sau khi làm sạch (không commit lên Git)
 ├── docs/
 │   └── DATASET_ORIGIN.md               # Tài liệu chi tiết từ tác giả TidyTuesday
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb # Mục 1 (Thu thập) & Mục 2 (Khám phá dữ liệu)
-│   ├── 02_analysis.ipynb               # Mục 3 & Mục 4 (Q1 & Q2 - Phân tích thống kê)
+│   ├── 02_analysis.ipynb               # Mục 3 & Mục 4 (Q1 & Q2 - Thời lượng & gu từng thể loại)
 │   ├── 02_analysis_q3.ipynb            # Mục 3 & Mục 4 (Q3 - Đa dạng, thuần khiết & giao thoa thể loại)
 │   ├── 02_analysis_q5_q6.ipynb         # Mục 3 & Mục 4 (Q5 & Q6 - Sức hút Crossover & Dịch chuyển giọng điệu)
-│   └── 03_ml_question.ipynb            # Mục 3 & Mục 4 (Câu hỏi Machine Learning)
+│   └── 03_ml_question.ipynb            # Mục 3 & Mục 4 (Q4 - Câu hỏi Machine Learning)
 ├── src/
 │   ├── __init__.py
 │   ├── data_loader.py                  # Module tự động tải và nạp dữ liệu an toàn
@@ -89,6 +91,12 @@ doan/
 
 ## 🚀 6. Hướng Dẫn Cài Đặt Và Chạy (How to Reproduce)
 
+### Bước 0: Tải mã nguồn từ GitHub
+```bash
+git clone https://github.com/chauvsnhat/CSC17104_Final_Project_30000_Spotify_Songs.git
+cd CSC17104_Final_Project_30000_Spotify_Songs
+```
+
 ### Bước 1: Khởi tạo môi trường Conda
 Mở terminal (Anaconda Prompt hoặc Bash) tại thư mục dự án và chạy:
 ```bash
@@ -100,8 +108,8 @@ conda activate pds_spotify
 Dữ liệu gốc có thể được đặt tại `data/raw/spotify_songs.csv`. Nếu file chưa có sẵn, hàm `src.data_loader.load_spotify_data()` sẽ tự động tải trực tiếp từ GitHub repository chính thức của TidyTuesday.
 
 ### Bước 3: Chạy các Notebook theo thứ tự
-1. `notebooks/01_collection_exploration.ipynb`: Đọc hiểu cấu trúc, xử lý giá trị khuyết, chuẩn hóa kiểu dữ liệu, kiểm tra IQR outliers và xuất dữ liệu sạch `data/processed/spotify_songs_cleaned.csv`.
-2. `notebooks/02_analysis.ipynb`: Giải quyết các câu hỏi phân tích Q1–Q2 (xu hướng thời gian và kiểm định Top Hits).
+1. `notebooks/01_collection_exploration.ipynb`: Đọc hiểu cấu trúc, xử lý giá trị khuyết, chuẩn hóa kiểu dữ liệu, bảng tóm tắt 5 số và xuất dữ liệu sạch `data/processed/spotify_songs_cleaned.csv`.
+2. `notebooks/02_analysis.ipynb`: Giải quyết các câu hỏi phân tích Q1–Q2 (xu hướng thời lượng qua 7 thập kỷ và so sánh yếu tố nổi bật theo từng thể loại).
 3. `notebooks/02_analysis_q3.ipynb`: Giải quyết câu hỏi Q3 (đa dạng, thuần khiết âm học của 6 thể loại & giao thoa giữa 24 thể loại con).
 4. `notebooks/02_analysis_q5_q6.ipynb`: Giải quyết câu hỏi phân tích chuyên sâu Q5–Q6 (giao thoa đa thể loại & sự dịch chuyển giọng điệu Trưởng/Thứ).
 5. `notebooks/03_ml_question.ipynb`: Xây dựng pipeline máy học phân loại thể loại bài hát và phân tích độ quan trọng của đặc trưng.
